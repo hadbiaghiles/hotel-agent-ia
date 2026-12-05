@@ -24,6 +24,7 @@ class Chambre(models.Model):
     type = models.CharField(max_length=20, choices=Type.choices, default=Type.STANDARD)
     capacite = models.PositiveIntegerField(default=2, help_text="Nombre max de personnes")
     prix_nuit = models.DecimalField(max_digits=8, decimal_places=2, help_text="Prix par nuit en €")
+    photo_url = models.CharField(max_length=500, blank=True, default="", help_text="Photo de la chambre (ex. /chambres/101.jpg ou URL externe)")
     statut = models.CharField(max_length=20, choices=Statut.choices, default=Statut.LIBRE)
 
     class Meta:
