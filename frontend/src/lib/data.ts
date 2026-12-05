@@ -14,6 +14,7 @@ export interface Chambre {
   type: TypeChambre;
   capacite: number;
   prix_nuit: string; // ex. "65.00"
+  photo_url: string; // ex. "/chambres/101.jpg"
   statut: StatutChambreDjango;
 }
 
