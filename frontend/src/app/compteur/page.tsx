@@ -51,12 +51,12 @@ export default function CompteurPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="animate-fade-up text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-white">Compteur</h1>
-        <p className="mt-2 text-slate-400">Compteur temps réel via le BFF Next.js → FastAPI <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">/api/counter</code></p>
+        <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#2B2620]">Compteur</h1>
+        <p className="mt-2 text-[#8A7F70]">Compteur temps réel via le BFF Next.js → FastAPI <code className="rounded bg-[#F6EEDC] px-1.5 py-0.5 text-xs text-[#8C6D2F]">/api/counter</code></p>
       </div>
 
       <Card className="animate-fade-up overflow-hidden text-center" style={{ animationDelay: "100ms" }}>
-        <div className="h-1.5 bg-gradient-to-r from-violet-500 via-fuchsia-500 to-sky-400" />
+        <div className="h-1.5 bg-gradient-to-r from-[#A8853F] via-[#C9A961] to-[#8C6D2F]" />
         <CardHeader>
           <CardTitle>Valeur actuelle</CardTitle>
           <CardDescription>
@@ -64,8 +64,8 @@ export default function CompteurPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6 pb-8">
-          <p className="text-8xl font-bold tabular-nums gradient-text">
-            {value === null ? <Loader2 className="mx-auto h-16 w-16 animate-spin text-violet-400" /> : value}
+          <p className="font-serif text-8xl font-semibold tabular-nums gradient-text">
+            {value === null ? <Loader2 className="mx-auto h-16 w-16 animate-spin text-[#A8853F]" /> : value}
           </p>
           <div className="flex items-center justify-center gap-4">
             <Button size="lg" variant="outline" className="h-16 w-16 rounded-2xl text-2xl" onClick={() => change("decrement")} disabled={busy || value === null} aria-label="Décrémenter">
@@ -75,8 +75,8 @@ export default function CompteurPage() {
               <Plus className="h-7 w-7" />
             </Button>
           </div>
-          {busy && <p className="text-sm text-slate-400">Mise à jour…</p>}
-          {error && <p className="text-sm text-rose-400">{error}</p>}
+          {busy && <p className="text-sm text-[#8A7F70]">Mise à jour…</p>}
+          {error && <p className="text-sm text-[#B4552D]">{error}</p>}
           {warning && <Badge variant="warning" className="mx-auto">{warning}</Badge>}
           <div>
             <Button variant="ghost" size="sm" onClick={load}><RefreshCw className="h-3.5 w-3.5" /> Actualiser</Button>
@@ -85,9 +85,9 @@ export default function CompteurPage() {
       </Card>
 
       <Card className="animate-fade-up" style={{ animationDelay: "180ms" }}>
-        <CardContent className="p-5 text-sm leading-relaxed text-slate-400">
-          <strong className="text-slate-200">Comment ça marche :</strong> chaque clic appelle <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">POST /api/counter</code> (route handler Next.js),
-          qui relaie vers <code className="rounded bg-white/10 px-1 py-0.5 text-xs">http://localhost:8001/counter</code> (FastAPI).
+        <CardContent className="p-5 text-sm leading-relaxed text-[#8A7F70]">
+          <strong className="font-serif text-[#2B2620]">Comment ça marche :</strong> chaque clic appelle <code className="rounded bg-[#F6EEDC] px-1 px-0.5 text-xs text-[#8C6D2F]">POST /api/counter</code> (route handler Next.js),
+          qui relaie vers <code className="rounded bg-[#F6EEDC] px-1 py-0.5 text-xs text-[#8C6D2F]">http://localhost:8001/counter</code> (FastAPI).
           Si FastAPI est arrêté, le BFF bascule sur un compteur local en mémoire : la page continue de fonctionner.
         </CardContent>
       </Card>
