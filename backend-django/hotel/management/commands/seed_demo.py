@@ -47,20 +47,21 @@ class Command(BaseCommand):
 
         # --- Chambres (~8, types variés, 60–250 €/nuit) ---
         chambres = {}
-        for numero, type_, capacite, prix, statut in [
-            ("101", Chambre.Type.STANDARD, 2, "65.00", Chambre.Statut.LIBRE),
-            ("102", Chambre.Type.STANDARD, 2, "75.00", Chambre.Statut.LIBRE),
-            ("201", Chambre.Type.DELUXE, 2, "120.00", Chambre.Statut.LIBRE),
-            ("202", Chambre.Type.DELUXE, 3, "135.00", Chambre.Statut.LIBRE),
-            ("301", Chambre.Type.SUITE, 2, "220.00", Chambre.Statut.LIBRE),
-            ("302", Chambre.Type.SUITE, 4, "250.00", Chambre.Statut.OCCUPEE),
-            ("401", Chambre.Type.FAMILIALE, 4, "180.00", Chambre.Statut.LIBRE),
-            ("402", Chambre.Type.FAMILIALE, 5, "150.00", Chambre.Statut.MAINTENANCE),
+        for numero, type_, capacite, prix, statut, photo in [
+            ("101", Chambre.Type.STANDARD, 2, "65.00", Chambre.Statut.LIBRE, "/chambres/101.jpg"),
+            ("102", Chambre.Type.STANDARD, 2, "75.00", Chambre.Statut.LIBRE, "/chambres/102.jpg"),
+            ("201", Chambre.Type.DELUXE, 2, "120.00", Chambre.Statut.LIBRE, "/chambres/201.webp"),
+            ("202", Chambre.Type.DELUXE, 3, "135.00", Chambre.Statut.LIBRE, "/chambres/202.webp"),
+            ("301", Chambre.Type.SUITE, 2, "220.00", Chambre.Statut.LIBRE, "/chambres/301.jpg"),
+            ("302", Chambre.Type.SUITE, 4, "250.00", Chambre.Statut.OCCUPEE, "/chambres/302.webp"),
+            ("401", Chambre.Type.FAMILIALE, 4, "180.00", Chambre.Statut.LIBRE, "/chambres/401.jpg"),
+            ("402", Chambre.Type.FAMILIALE, 5, "150.00", Chambre.Statut.MAINTENANCE, "/chambres/402.png"),
         ]:
             chambres[numero], _ = Chambre.objects.get_or_create(
                 numero=numero,
                 defaults={"type": type_, "capacite": capacite,
-                          "prix_nuit": Decimal(prix), "statut": statut},
+                          "prix_nuit": Decimal(prix), "statut": statut,
+                          "photo_url": photo},
             )
 
         # --- Clients (~5) ---
