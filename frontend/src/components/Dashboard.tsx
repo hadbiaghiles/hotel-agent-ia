@@ -9,8 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { fetchChambres, fetchReservations } from "@/lib/api";
-import { logout } from "@/lib/auth";
-import { displayName, useAuth } from "@/lib/useAuth";
+import { getRole, logout } from "@/lib/auth";
 import {
   STATUT_RESERVATION_LABEL,
   aujourdhuiISO,
@@ -30,8 +29,8 @@ import {
 } from "@/lib/data";
 import { ChatPanel } from "@/components/ChatPanel";
 
-const PIE_COLORS = ["#8b5cf6", "#34d399", "#fb7185"];
-const PIE_STATUT: Record<string, string> = { "Confirmée": "#8b5cf6", "Terminée": "#34d399", "Annulée": "#fb7185" };
+const PIE_COLORS = ["#A8853F", "#5B7A5E", "#B4552D"];
+const PIE_STATUT: Record<string, string> = { "Confirmée": "#A8853F", "Terminée": "#5B7A5E", "Annulée": "#B4552D" };
 
 function useCountUp(target: number, duration = 1200) {
   const [value, setValue] = useState(0);
@@ -55,23 +54,22 @@ function Kpi({ icon: Icon, label, value, suffix, delta, gradient, delay }: { ico
     <Card className="animate-fade-up overflow-hidden" style={{ animationDelay: `${delay}ms` }}>
       <CardContent className="p-5">
         <div className="flex items-start justify-between">
-          <div className={`flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${gradient} shadow-lg`}>
+          <div className={`flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${gradient} shadow-lg shadow-[#A8853F]/20`}>
             <Icon className="h-5 w-5 text-white" />
           </div>
           <Badge variant="success" className="gap-1"><TrendingUp className="h-3 w-3" />{delta}</Badge>
         </div>
-        <p className="mt-4 text-3xl font-bold tabular-nums text-white">{v.toLocaleString("fr-FR")}{suffix ?? ""}</p>
-        <p className="mt-1 text-sm text-slate-400">{label}</p>
+        <p className="mt-4 font-serif text-3xl font-semibold tabular-nums text-[#2B2620]">{v.toLocaleString("fr-FR")}{suffix ?? ""}</p>
+        <p className="mt-1 text-sm text-[#8A7F70]">{label}</p>
       </CardContent>
     </Card>
   );
 }
 
-const tooltipStyle = { background: "#0f172a", border: "1px solid rgba(255,255,255,.1)", borderRadius: 12, color: "#fff", fontSize: 13 };
+const tooltipStyle = { background: "#FFFFFF", border: "1px solid #E9E0CF", borderRadius: 12, color: "#2B2620", fontSize: 13 };
 
 export default function Dashboard() {
   const router = useRouter();
-  const { username, role } = useAuth();
   const [chambres, setChambres] = useState<Chambre[]>([]);
   const [reservations, setReservations] = useState<Reservation[]>([]);
   const [loading, setLoading] = useState(true);
@@ -86,8 +84,8 @@ export default function Dashboard() {
     return () => { alive = false; };
   }, []);
 
-  if (loading) return <p className="py-16 text-center text-slate-400">Chargement du tableau de bord…</p>;
-  if (error) return <p className="py-16 text-center text-rose-300">Erreur : {error}</p>;
+  if (loading) return <p className="py-16 text-center text-[#8A7F70]">Chargement du tableau de bord…</p>;
+  if (error) return <p className="py-16 text-center text-[#B4552D]">Erreur : {error}</p>;
 
   const aujourdhui = aujourdhuiISO();
   const occupation = tauxOccupation(chambres);
@@ -103,31 +101,32 @@ export default function Dashboard() {
   const dernieresCreees = [...reservations]
     .sort((a, b) => (a.cree_le < b.cree_le ? 1 : -1))
     .slice(0, 5);
+  const role = getRole();
 
   return (
     <div className="space-y-6">
       <div className="animate-fade-up flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Bonjour, {displayName(username)} <span className="gradient-text">👋</span>
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#2B2620] sm:text-4xl">
+            Bonjour, Aghiles 👋
           </h1>
-          <p className="mt-2 text-slate-400">Voici l&apos;état de votre hôtel aujourd&apos;hui — <span className="text-slate-200">{formatDateFR(aujourdhui)}</span>{role ? <> · <span className="text-slate-200">{role}</span></> : null}.</p>
+          <p className="mt-2 text-[#8A7F70]">Voici l&apos;état de votre hôtel aujourd&apos;hui — <span className="text-[#2B2620]">{formatDateFR(aujourdhui)}</span>{role ? <> · <span className="text-[#2B2620]">{role}</span></> : null}.</p>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={() => { logout(); router.push("/login"); }}>
             <LogOut className="h-4 w-4" /> Se déconnecter
           </Button>
-          <Link href="/chambres" className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:bg-violet-500">
+          <Link href="/chambres" className="inline-flex items-center gap-2 rounded-xl bg-[#A8853F] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#A8853F]/25 transition hover:bg-[#8C6D2F]">
             <BedDouble className="h-4 w-4" /> Voir les chambres <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi icon={BedDouble} label="Taux d'occupation" value={occupation} suffix=" %" delta={`${occupees} occupée(s) / ${chambres.length}`} gradient="from-violet-500 to-fuchsia-500" delay={0} />
-        <Kpi icon={Euro} label="Revenus totaux" value={revenus} suffix=" €" delta="hors annulées" gradient="from-sky-500 to-cyan-400" delay={80} />
-        <Kpi icon={CalendarCheck} label="Réservations en cours" value={enCours.length} delta="aujourd'hui" gradient="from-emerald-500 to-teal-400" delay={160} />
-        <Kpi icon={DoorOpen} label="Chambres libres" value={libres.length} delta={`sur ${chambres.length} chambres`} gradient="from-amber-500 to-orange-400" delay={240} />
+        <Kpi icon={BedDouble} label="Taux d'occupation" value={occupation} suffix=" %" delta={`${occupees} occupée(s) / ${chambres.length}`} gradient="from-[#A8853F] to-[#C9A961]" delay={0} />
+        <Kpi icon={Euro} label="Revenus totaux (2026)" value={revenus} suffix=" €" delta="hors annulées" gradient="from-[#8C6D2F] to-[#A8853F]" delay={80} />
+        <Kpi icon={CalendarCheck} label="Réservations en cours" value={enCours.length} delta="aujourd'hui" gradient="from-[#C9A961] to-[#A8853F]" delay={160} />
+        <Kpi icon={DoorOpen} label="Chambres libres" value={libres.length} delta={`sur ${chambres.length} chambres`} gradient="from-[#A8853F] to-[#8C6D2F]" delay={240} />
       </div>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
@@ -142,15 +141,15 @@ export default function Dashboard() {
                 <AreaChart data={revenusMois} margin={{ top: 5, right: 10, left: -10, bottom: 0 }}>
                   <defs>
                     <linearGradient id="gRevenus" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#38bdf8" stopOpacity={0.6} />
-                      <stop offset="100%" stopColor="#38bdf8" stopOpacity={0} />
+                      <stop offset="0%" stopColor="#A8853F" stopOpacity={0.55} />
+                      <stop offset="100%" stopColor="#A8853F" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,.06)" vertical={false} />
-                  <XAxis dataKey="mois" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(43,38,32,.08)" vertical={false} />
+                  <XAxis dataKey="mois" stroke="#8A7F70" fontSize={12} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#8A7F70" fontSize={12} tickLine={false} axisLine={false} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(v: number | string) => formatEUR(Number(v))} />
-                  <Area type="monotone" dataKey="revenus" stroke="#38bdf8" strokeWidth={2.5} fill="url(#gRevenus)" name="Revenus" />
+                  <Area type="monotone" dataKey="revenus" stroke="#A8853F" strokeWidth={2.5} fill="url(#gRevenus)" name="Revenus" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -177,8 +176,8 @@ export default function Dashboard() {
               {statuts.map((d) => (
                 <li key={d.name} className="flex items-center gap-2 text-sm">
                   <span className="h-2.5 w-2.5 rounded-full" style={{ background: PIE_STATUT[d.name] ?? PIE_COLORS[0] }} />
-                  <span className="text-slate-300">{d.name}</span>
-                  <span className="ml-auto font-semibold text-white">{d.value}</span>
+                  <span className="text-[#6B6156]">{d.name}</span>
+                  <span className="ml-auto font-semibold text-[#2B2620]">{d.value}</span>
                 </li>
               ))}
             </ul>
@@ -196,11 +195,11 @@ export default function Dashboard() {
             <div className="h-[260px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={revenusType} layout="vertical" margin={{ top: 0, right: 10, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,.06)" horizontal={false} />
-                  <XAxis type="number" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(v: number) => `${v} €`} />
-                  <YAxis type="category" dataKey="type" stroke="#cbd5e1" fontSize={12} width={80} tickLine={false} axisLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(43,38,32,.08)" horizontal={false} />
+                  <XAxis type="number" stroke="#8A7F70" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(v: number) => `${v} €`} />
+                  <YAxis type="category" dataKey="type" stroke="#8A7F70" fontSize={12} width={80} tickLine={false} axisLine={false} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(v: number | string) => formatEUR(Number(v))} />
-                  <Bar dataKey="revenus" fill="#8b5cf6" radius={[0, 8, 8, 0]} barSize={22} name="Revenus" />
+                  <Bar dataKey="revenus" fill="#A8853F" radius={[0, 8, 8, 0]} barSize={22} name="Revenus" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -210,13 +209,13 @@ export default function Dashboard() {
         <Card className="animate-fade-up xl:col-span-2" style={{ animationDelay: "360ms" }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <div><CardTitle>Dernières réservations</CardTitle><CardDescription>Les 5 réservations les plus récentes (par date d&apos;arrivée)</CardDescription></div>
-            <Link href="/reservations" className="text-sm font-medium text-violet-300 hover:text-violet-200">Tout voir <ArrowUpRight className="inline h-4 w-4" /></Link>
+            <Link href="/reservations" className="text-sm font-medium text-[#A8853F] hover:text-[#8C6D2F]">Tout voir <ArrowUpRight className="inline h-4 w-4" /></Link>
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-white/5 text-left text-xs uppercase tracking-wider text-slate-500">
+                  <tr className="border-b border-[#EFE6CF] text-left text-xs uppercase tracking-wider text-[#8A7F70]">
                     <th className="pb-3 pr-4 font-medium">Réf.</th>
                     <th className="pb-3 pr-4 font-medium">Client</th>
                     <th className="pb-3 pr-4 font-medium">Chambre</th>
@@ -228,13 +227,13 @@ export default function Dashboard() {
                 </thead>
                 <tbody>
                   {dernieres.map((r) => (
-                    <tr key={r.id} className="border-b border-white/5 last:border-0 hover:bg-white/[.02]">
-                      <td className="py-3 pr-4 font-mono text-xs text-slate-400">#{r.id}</td>
-                      <td className="py-3 pr-4 font-medium text-white">{r.client_nom}</td>
-                      <td className="py-3 pr-4 text-slate-300">{r.chambre_numero}</td>
-                      <td className="py-3 pr-4 text-slate-400">{formatDateFR(r.date_arrivee)}</td>
-                      <td className="py-3 pr-4 text-slate-400">{formatDateFR(r.date_depart)}</td>
-                      <td className="py-3 pr-4 font-semibold tabular-nums text-white">{formatEUR(toNumber(r.total))}</td>
+                    <tr key={r.id} className="border-b border-[#EFE6CF] last:border-0 hover:bg-[#F6EEDC]/50">
+                      <td className="py-3 pr-4 font-mono text-xs text-[#8A7F70]">#{r.id}</td>
+                      <td className="py-3 pr-4 font-medium text-[#2B2620]">{r.client_nom}</td>
+                      <td className="py-3 pr-4 text-[#6B6156]">{r.chambre_numero}</td>
+                      <td className="py-3 pr-4 text-[#8A7F70]">{formatDateFR(r.date_arrivee)}</td>
+                      <td className="py-3 pr-4 text-[#8A7F70]">{formatDateFR(r.date_depart)}</td>
+                      <td className="py-3 pr-4 font-semibold tabular-nums text-[#2B2620]">{formatEUR(toNumber(r.total))}</td>
                       <td className="py-3"><Badge variant={r.statut === "annulee" ? "danger" : r.statut === "terminee" ? "success" : "info"}>{STATUT_RESERVATION_LABEL[r.statut]}</Badge></td>
                     </tr>
                   ))}
@@ -252,10 +251,10 @@ export default function Dashboard() {
             <ul className="space-y-4">
               {dernieresCreees.map((r) => (
                 <li key={r.id} className="flex gap-3">
-                  <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${r.statut === "annulee" ? "bg-rose-400" : r.statut === "terminee" ? "bg-emerald-400" : "bg-violet-400"}`} />
+                  <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${r.statut === "annulee" ? "bg-[#B4552D]" : r.statut === "terminee" ? "bg-[#5B7A5E]" : "bg-[#A8853F]"}`} />
                   <div>
-                    <p className="text-sm text-slate-200">{r.client_nom} — chambre {r.chambre_numero} ({r.nb_nuits} nuit{r.nb_nuits > 1 ? "s" : ""}, {formatEUR(toNumber(r.total))})</p>
-                    <p className="text-xs text-slate-500">Créée le {formatDateFR(r.cree_le)} · {STATUT_RESERVATION_LABEL[r.statut]}</p>
+                    <p className="text-sm text-[#2B2620]">{r.client_nom} — chambre {r.chambre_numero} ({r.nb_nuits} nuit{r.nb_nuits > 1 ? "s" : ""}, {formatEUR(toNumber(r.total))})</p>
+                    <p className="text-xs text-[#8A7F70]">Créée le {formatDateFR(r.cree_le)} · {STATUT_RESERVATION_LABEL[r.statut]}</p>
                   </div>
                 </li>
               ))}

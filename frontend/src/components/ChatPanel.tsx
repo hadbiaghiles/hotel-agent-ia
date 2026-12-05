@@ -4,21 +4,15 @@ import { useRef, useState } from "react";
 import { Bot, Loader2, Send, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { displayName, useAuth } from "@/lib/useAuth";
 
 interface Msg { role: "user" | "assistant"; content: string }
 
-// Uniquement des demandes que l'agent sait traiter avec ses outils
-// (disponibilités, chambres, réservations, clients, création, annulation, mail).
 const SUGGESTIONS = [
   "Quelles chambres sont libres du 12 au 15 décembre ?",
-  "Liste les réservations confirmées",
-  "Prépare le mail de confirmation de la réservation 1",
-  "Quels sont les clients de l'hôtel ?",
+  "Crée une réservation pour Sophie Martin",
+  "Annule la réservation RES-2047",
+  "Quel est le taux d'occupation ce mois-ci ?",
 ];
-
-/** Nombre max de messages précédents renvoyés à l'agent (le salut initial n'en fait pas partie). */
-const MAX_HISTORY = 12;
 
 /**
  * Panneau de chat élégant « Agent IA ».
@@ -31,8 +25,9 @@ const MAX_HISTORY = 12;
  * branché à un backend agent compatible AG-UI (voir README ai-service).
  */
 export function ChatPanel({ compact = false }: { compact?: boolean }) {
-  const { username } = useAuth();
-  const [messages, setMessages] = useState<Msg[]>([]);
+  const [messages, setMessages] = useState<Msg[]>([
+    { role: "assistant", content: "Bonjour Aghiles 👋 Je suis l'agent IA d'HôtelIA. Demandez-moi une chambre libre, une réservation ou une statistique — je cherche dans l'hôtel pour vous." },
+  ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
@@ -71,12 +66,6 @@ export function ChatPanel({ compact = false }: { compact?: boolean }) {
     const content = (text ?? input).trim();
     if (!content || loading) return;
     setInput("");
-    // Historique = échanges précédents (sans réponses vides/en erreur), pour
-    // que l'agent garde le fil : « et pour la 202 ? », « oui, confirme ».
-    const history = messages
-      .filter((m) => m.content.trim() !== "" && !m.content.startsWith("⚠️"))
-      .slice(-MAX_HISTORY)
-      .map((m) => ({ role: m.role, content: m.content }));
     setMessages((m) => [...m, { role: "user", content }, { role: "assistant", content: "" }]);
     setLoading(true);
     const updateAssistant = (fn: (prev: string) => string) =>
@@ -90,13 +79,20 @@ export function ChatPanel({ compact = false }: { compact?: boolean }) {
       // JWT stocké après login (clé "hotel_jwt", chantier 3) : transmis au
       // BFF qui le relaie à Django. Absent = BFF appelle FastAPI sans jwt.
       const jwt = typeof window !== "undefined" ? localStorage.getItem("hotel_jwt") : null;
+      // Historique de la conversation : sans lui, l'agent oublie tout à
+      // chaque message et redemande les infos déjà données (nom, chambre,
+      // dates…). `messages` contient ici les tours précédents (le nouveau
+      // message n'y est pas encore, setMessages est asynchrone).
+      const history = messages
+        .filter((m) => m.content.trim())
+        .map((m) => ({ role: m.role, content: m.content }));
       const res = await fetch("/api/copilotkit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           ...(jwt ? { Authorization: `Bearer ${jwt}` } : {}),
         },
-        body: JSON.stringify({ message: content, history, stream: true }),
+        body: JSON.stringify({ message: content, stream: true, history }),
       });
       const contentType = res.headers.get("content-type") ?? "";
       if (contentType.includes("text/event-stream") && res.body) {
@@ -130,45 +126,40 @@ export function ChatPanel({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div className={`flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[.03] ${compact ? "h-[520px]" : "h-[calc(100vh-220px)] min-h-[520px]"}`}>
-      <div className="flex items-center gap-3 border-b border-white/5 bg-gradient-to-r from-violet-600/20 to-transparent px-5 py-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 shadow-lg shadow-violet-600/30">
-          <Bot className="h-5 w-5 text-white" />
+    <div className={`flex flex-col overflow-hidden rounded-2xl border border-[#E9E0CF] bg-white shadow-sm shadow-[#A8853F]/5 ${compact ? "h-[520px]" : "h-[calc(100vh-220px)] min-h-[520px]"}`}>
+      <div className="flex items-center gap-3 border-b border-[#EFE6CF] bg-[#F6EEDC] px-5 py-4">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#A8853F] text-white shadow-lg shadow-[#A8853F]/20">
+          <Bot className="h-5 w-5" />
         </div>
         <div>
-          <p className="font-semibold text-white">Agent IA — HôtelIA</p>
-          <p className="flex items-center gap-1.5 text-xs text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" /> Connecté à l'API de l'hôtel
+          <p className="font-serif text-lg font-semibold text-[#2B2620]">Agent IA — HôtelIA</p>
+          <p className="flex items-center gap-1.5 text-xs text-emerald-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-dot" /> En ligne · CopilotKit
           </p>
         </div>
-        <Sparkles className="ml-auto h-4 w-4 text-violet-300" />
+        <Sparkles className="ml-auto h-4 w-4 text-[#A8853F]" />
       </div>
 
       <div className="flex-1 space-y-4 overflow-y-auto p-5">
-        <div className="flex justify-start">
-          <div className="max-w-[80%] rounded-2xl rounded-bl-md border border-white/10 bg-white/5 px-4 py-3 text-sm leading-relaxed text-slate-200">
-            Bonjour{username ? ` ${displayName(username)}` : ""} 👋 Je suis l&apos;agent IA d&apos;HôtelIA. Demandez-moi les chambres libres sur des dates, une réservation à créer ou à annuler, ou un mail de confirmation — je consulte les vraies données de l&apos;hôtel.
-          </div>
-        </div>
         {messages.map((m, i) => (
           <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-            <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed animate-fade-in ${m.role === "user" ? "rounded-br-md bg-violet-600 text-white shadow-lg shadow-violet-600/25" : "rounded-bl-md border border-white/10 bg-white/5 text-slate-200"}`}>
+            <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed animate-fade-in ${m.role === "user" ? "rounded-br-md bg-[#A8853F] text-white shadow-lg shadow-[#A8853F]/20" : "rounded-bl-md border border-[#E9E0CF] bg-[#FAF7F0] text-[#2B2620]"}`}>
               {m.content}
             </div>
           </div>
         ))}
         {loading && (
-          <div className="flex items-center gap-2 text-sm text-slate-400">
+          <div className="flex items-center gap-2 text-sm text-[#8A7F70]">
             <Loader2 className="h-4 w-4 animate-spin" /> L&apos;agent réfléchit…
           </div>
         )}
         <div ref={endRef} />
       </div>
 
-      <div className="space-y-3 border-t border-white/5 p-4">
+      <div className="space-y-3 border-t border-[#EFE6CF] p-4">
         <div className="flex flex-wrap gap-2">
           {SUGGESTIONS.map((s) => (
-            <button key={s} onClick={() => send(s)} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 transition hover:border-violet-500/40 hover:text-white">
+            <button key={s} onClick={() => send(s)} className="rounded-full border border-[#E9E0CF] bg-[#FAF7F0] px-3 py-1.5 text-xs text-[#6B6156] transition hover:border-[#A8853F]/50 hover:text-[#2B2620]">
               {s}
             </button>
           ))}
