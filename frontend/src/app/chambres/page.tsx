@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { BedDouble, Filter, Search, Users } from "lucide-react";
+import { Filter, Search, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -57,25 +57,25 @@ export default function ChambresPage() {
   const libres = chambres.filter((c) => c.statut === "libre").length;
   const reader = isReader();
 
-  if (loading) return <p className="py-16 text-center text-slate-400">Chargement des chambres…</p>;
-  if (error) return <p className="py-16 text-center text-rose-300">Erreur : {error}</p>;
+  if (loading) return <p className="py-16 text-center text-[#8A7F70]">Chargement des chambres…</p>;
+  if (error) return <p className="py-16 text-center text-[#B4552D]">Erreur : {error}</p>;
 
   return (
     <div className="space-y-6">
       <div className="animate-fade-up">
-        <h1 className="text-3xl font-bold tracking-tight text-white">Chambres</h1>
-        <p className="mt-2 text-slate-400">{filtered.length} chambre(s) · {chambres.length} au total, dont {libres} libre(s) — recherchez, filtrez, explorez.</p>
-        {reader && <p className="mt-1 text-xs text-amber-300">Compte Reader : lecture seule, aucune modification possible.</p>}
+        <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#2B2620]">Chambres</h1>
+        <p className="mt-2 text-[#8A7F70]">{filtered.length} chambre(s) · {chambres.length} au total, dont {libres} libre(s) — recherchez, filtrez, explorez.</p>
+        {reader && <p className="mt-1 text-xs text-[#8C6D2F]">Compte Reader : lecture seule, aucune modification possible.</p>}
       </div>
 
       <Card className="animate-fade-up" style={{ animationDelay: "80ms" }}>
         <CardContent className="flex flex-col gap-4 p-5 lg:flex-row lg:items-center">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A7F70]" />
             <Input placeholder="Rechercher par numéro ou type de chambre…" className="pl-10" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Filter className="h-4 w-4 text-slate-500" />
+            <Filter className="h-4 w-4 text-[#8A7F70]" />
             {TYPES.map((t) => (
               <Button key={t} size="sm" variant={type === t ? "default" : "outline"} onClick={() => setType(t)}>{t}</Button>
             ))}
@@ -91,24 +91,26 @@ export default function ChambresPage() {
       </Card>
 
       {filtered.length === 0 ? (
-        <p className="py-10 text-center text-slate-400">Aucune chambre ne correspond à votre recherche.</p>
+        <p className="py-10 text-center text-[#8A7F70]">Aucune chambre ne correspond à votre recherche.</p>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {filtered.map((c, i) => (
             <Card key={c.numero} className="animate-fade-up overflow-hidden" style={{ animationDelay: `${120 + i * 40}ms` }}>
-              <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 shadow-lg">
-                  <BedDouble className="h-5 w-5 text-white" />
+              {c.photo_url ? (
+                <div className="relative h-44 w-full overflow-hidden">
+                  <img src={c.photo_url} alt={`Chambre ${c.numero} — ${c.type}`} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" />
                 </div>
+              ) : null}
+              <CardHeader className="flex flex-row items-start justify-end space-y-0 pb-2">
                 <Badge variant={STATUS_VARIANT[c.statut]}>{STATUT_CHAMBRE_LABEL[c.statut]}</Badge>
               </CardHeader>
               <CardContent>
-                <CardTitle className="text-xl">Chambre {c.numero}</CardTitle>
-                <p className="mt-0.5 text-sm text-slate-400">{c.type} · Étage {etage(c.numero)}</p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">Chambre {c.type} pour {c.capacite} personne(s), {formatEUR(toNumber(c.prix_nuit))} la nuit.</p>
-                <div className="mt-4 flex items-end justify-between border-t border-white/5 pt-4">
-                  <span className="flex items-center gap-1.5 text-sm text-slate-400"><Users className="h-4 w-4" /> {c.capacite} pers.</span>
-                  <span className="text-lg font-bold text-white">{formatEUR(toNumber(c.prix_nuit))} <span className="text-xs font-normal text-slate-500">/ nuit</span></span>
+                <CardTitle className="font-serif text-2xl">Chambre {c.numero}</CardTitle>
+                <p className="mt-0.5 text-sm uppercase tracking-[0.14em] text-[#A89B87]">{c.type} · Étage {etage(c.numero)}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#6B6156]">Chambre {c.type} pour {c.capacite} personne(s), {formatEUR(toNumber(c.prix_nuit))} la nuit.</p>
+                <div className="mt-4 flex items-end justify-between border-t border-[#EFE6CF] pt-4">
+                  <span className="flex items-center gap-1.5 text-sm text-[#8A7F70]"><Users className="h-4 w-4" /> {c.capacite} pers.</span>
+                  <span className="font-serif text-2xl font-semibold text-[#2B2620]">{formatEUR(toNumber(c.prix_nuit))} <span className="font-sans text-xs font-normal text-[#8A7F70]">/ nuit</span></span>
                 </div>
               </CardContent>
             </Card>
