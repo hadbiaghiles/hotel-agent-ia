@@ -5,6 +5,33 @@ métier — ici un **hôtel** (chambres, clients, réservations, paiements,
 services) — avec frontend Next.js, microservice FastAPI + LangGraph, et
 backend principal Django REST Framework.
 
+## Aperçu du site
+
+Interface sombre et moderne, avec les vraies photos des chambres.
+
+![Tableau de bord](docs/screenshots/dashboard-sombre.png)
+*Tableau de bord — occupation, revenus, dernières réservations.*
+
+![Chambres](docs/screenshots/chambres-sombre.png)
+*Page Chambres — les 8 chambres avec leurs vraies photos.*
+
+## Les chambres
+
+Chaque chambre a sa vraie photo (hôtels en France : Paris, Boulogne-sur-Mer,
+La Rochelle...), stockée dans `frontend/public/chambres/` et servie par
+Django via le champ `photo_url` du modèle `Chambre`.
+
+| Photo | Chambre | Type | Capacité | Prix / nuit |
+|-------|---------|------|----------|-------------|
+| <img src="frontend/public/chambres/101.jpg" width="200"> | 101 | Standard | 2 pers. | 65 € |
+| <img src="frontend/public/chambres/102.jpg" width="200"> | 102 | Standard | 2 pers. | 75 € |
+| <img src="frontend/public/chambres/201.webp" width="200"> | 201 | Deluxe | 2 pers. | 120 € |
+| <img src="frontend/public/chambres/202.webp" width="200"> | 202 | Deluxe | 3 pers. | 135 € |
+| <img src="frontend/public/chambres/301.jpg" width="200"> | 301 | Suite | 2 pers. | 220 € |
+| <img src="frontend/public/chambres/302.webp" width="200"> | 302 | Suite | 4 pers. | 250 € |
+| <img src="frontend/public/chambres/401.jpg" width="200"> | 401 | Familiale | 4 pers. | 180 € |
+| <img src="frontend/public/chambres/402.png" width="200"> | 402 | Familiale | 5 pers. | 150 € |
+
 ## Architecture
 
 ```
@@ -125,8 +152,8 @@ Le modèle est configurable via `LLM_MODEL` (LiteLLM).
 - **Frontend 100 % live** : vrai login JWT (Admin/Reader) via
   `/api/django/auth/login`, routes BFF `/api/django/[...path]` vers
   Django, pages Chambres/Réservations/Clients et Dashboard alimentés
-  par l'API (8 chambres, 5 clients, 5 réservations, revenus totaux
-  2 217 €). Plus aucune donnée statique dans `src/lib/data.ts`
+  par l'API (8 chambres, 6 clients, 7 réservations, revenus totaux
+  2 562 €). Plus aucune donnée statique dans `src/lib/data.ts`
   (types + helpers de formatage seulement).
 - **Limite Groq (tier gratuit)** : le modèle est plafonné à 512
   tokens en sortie par appel (`LLM_MAX_TOKENS` dans `.env`) car le
@@ -138,7 +165,7 @@ Le modèle est configurable via `LLM_MODEL` (LiteLLM).
 - **Base de données** : SQLite locale pour Django (PostgreSQL en prod).
 - **Tests automatisés** : vérification par `curl` et builds, pas de
   suite de tests unitaires complète (`hotel/tests.py` vide).
-- **Git** : dépôt GitHub configuré — clonez ce dépôt pour contribuer.
+- **Git** : dépôt public https://github.com/hadbiaghiles/hotel-agent-ia.
 - **CopilotKit React** : le provider React CopilotKit
   (`<CopilotKit runtimeUrl>` / `useCopilotChat`) n'est pas branché
   dans l'app — le chat utilise le panneau `ChatPanel` (SSE) et le
