@@ -1,33 +1,96 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/CormorantGaramond-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/CormorantGaramond-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/CormorantGaramond-500-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/CormorantGaramond-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/CormorantGaramond-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Jost-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/Jost-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Jost-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/Jost-700.woff2') format('woff2');
+}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: 222 47% 6%;
-  --foreground: 210 40% 96%;
-  --card: 222 47% 10%;
-  --card-foreground: 210 40% 96%;
-  --primary: 262 83% 58%;
+  --background: 48 33% 97%;
+  --foreground: 30 15% 16%;
+  --card: 0 0% 100%;
+  --card-foreground: 30 15% 16%;
+  --primary: 39 51% 43%;
   --primary-foreground: 0 0% 100%;
-  --muted: 222 30% 16%;
-  --muted-foreground: 215 20% 65%;
-  --accent: 262 83% 58%;
+  --muted: 40 25% 94%;
+  --muted-foreground: 32 13% 49%;
+  --accent: 39 51% 43%;
   --accent-foreground: 0 0% 100%;
-  --border: 222 30% 18%;
-  --radius: 1rem;
+  --border: 40 32% 87%;
+  --radius: 0.75rem;
 }
 
 * { border-color: hsl(var(--border)); }
 html, body { height: 100%; }
 body {
-  background: #070b14;
-  color: hsl(var(--foreground));
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #FAF7F0;
+  color: #2B2620;
+  font-family: Jost, system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: rgba(139, 92, 246, .4); }
+::selection { background: rgba(168, 133, 63, .28); }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: #2a3350; border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: #D9CDB2; border-radius: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
@@ -36,5 +99,5 @@ body {
 .animate-fade-up { animation: fade-up .6s cubic-bezier(.22,1,.36,1) both; }
 .animate-fade-in { animation: fade-in .5s ease both; }
 .animate-pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
-.glass { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); }
-.gradient-text { background: linear-gradient(90deg,#a78bfa,#f472b6,#38bdf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.glass { background: rgba(255,255,255,.65); border: 1px solid #E9E0CF; }
+.gradient-text { background: linear-gradient(90deg,#A8853F,#C9A961,#8C6D2F); -webkit-background-clip: text; background-clip: text; color: transparent; }
