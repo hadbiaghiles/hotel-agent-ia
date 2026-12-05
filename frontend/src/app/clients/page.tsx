@@ -37,36 +37,36 @@ export default function ClientsPage() {
 
   const reader = isReader();
 
-  if (loading) return <p className="py-16 text-center text-slate-400">Chargement des clients…</p>;
-  if (error) return <p className="py-16 text-center text-rose-300">Erreur : {error}</p>;
+  if (loading) return <p className="py-16 text-center text-[#8A7F70]">Chargement des clients…</p>;
+  if (error) return <p className="py-16 text-center text-[#B4552D]">Erreur : {error}</p>;
 
   return (
     <div className="space-y-6">
       <div className="animate-fade-up">
-        <h1 className="text-3xl font-bold tracking-tight text-white">Clients</h1>
-        <p className="mt-2 text-slate-400">{filtered.length} client(s) · {clients.length} au total — recherchez par nom ou email.</p>
-        {reader && <p className="mt-1 text-xs text-amber-300">Compte Reader : lecture seule, aucune modification possible.</p>}
+        <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#2B2620]">Clients</h1>
+        <p className="mt-2 text-[#8A7F70]">{filtered.length} client(s) · {clients.length} au total — recherchez par nom ou email.</p>
+        {reader && <p className="mt-1 text-xs text-[#8C6D2F]">Compte Reader : lecture seule, aucune modification possible.</p>}
       </div>
 
       <Card className="animate-fade-up" style={{ animationDelay: "80ms" }}>
         <CardContent className="p-5">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A7F70]" />
             <Input placeholder="Rechercher un client…" className="pl-10" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
         </CardContent>
       </Card>
 
       <Card className="animate-fade-up" style={{ animationDelay: "160ms" }}>
-        <CardHeader><CardTitle className="flex items-center gap-2"><Users className="h-5 w-5 text-violet-300" /> Liste des clients</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2"><Users className="h-5 w-5 text-[#A8853F]" /> Liste des clients</CardTitle></CardHeader>
         <CardContent>
           {filtered.length === 0 ? (
-            <p className="py-10 text-center text-slate-400">Aucun client ne correspond à votre recherche.</p>
+            <p className="py-10 text-center text-[#8A7F70]">Aucun client ne correspond à votre recherche.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-white/5 text-left text-xs uppercase tracking-wider text-slate-500">
+                  <tr className="border-b border-[#EFE6CF] text-left text-xs uppercase tracking-wider text-[#8A7F70]">
                     <th className="pb-3 pr-4 font-medium">Client</th>
                     <th className="pb-3 pr-4 font-medium">Email</th>
                     <th className="pb-3 pr-4 font-medium">Téléphone</th>
@@ -79,20 +79,20 @@ export default function ClientsPage() {
                   {filtered.map((c) => {
                     const stats = statsClient(c.id, reservations);
                     return (
-                      <tr key={c.id} className="border-b border-white/5 last:border-0 hover:bg-white/[.02]">
+                      <tr key={c.id} className="border-b border-[#EFE6CF] last:border-0 hover:bg-[#F6EEDC]/50">
                         <td className="py-3.5 pr-4">
                           <div className="flex items-center gap-3">
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-violet-500 text-sm font-bold text-white">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#A8853F] text-sm font-bold text-white">
                               {c.nom.split(" ").map((p) => p[0]).join("")}
                             </span>
-                            <span className="font-medium text-white">{c.nom}</span>
+                            <span className="font-medium text-[#2B2620]">{c.nom}</span>
                           </div>
                         </td>
-                        <td className="py-3.5 pr-4 text-slate-300">{c.email}</td>
-                        <td className="py-3.5 pr-4 tabular-nums text-slate-400">{c.telephone || "—"}</td>
-                        <td className="py-3.5 pr-4 tabular-nums text-slate-300">{stats.sejours}</td>
-                        <td className="py-3.5 pr-4 font-semibold tabular-nums text-white">{formatEUR(stats.depenseTotale)}</td>
-                        <td className="py-3.5 text-slate-400">{stats.derniereVisite ? formatDateFR(stats.derniereVisite) : "—"}</td>
+                        <td className="py-3.5 pr-4 text-[#6B6156]">{c.email}</td>
+                        <td className="py-3.5 pr-4 tabular-nums text-[#8A7F70]">{c.telephone || "—"}</td>
+                        <td className="py-3.5 pr-4 tabular-nums text-[#6B6156]">{stats.sejours}</td>
+                        <td className="py-3.5 pr-4 font-semibold tabular-nums text-[#2B2620]">{formatEUR(stats.depenseTotale)}</td>
+                        <td className="py-3.5 text-[#8A7F70]">{stats.derniereVisite ? formatDateFR(stats.derniereVisite) : "—"}</td>
                       </tr>
                     );
                   })}
