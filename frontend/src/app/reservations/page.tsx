@@ -61,25 +61,25 @@ export default function ReservationsPage() {
   const totalFiltre = filtered.reduce((s, r) => s + (r.statut === "annulee" ? 0 : toNumber(r.total)), 0);
   const reader = isReader();
 
-  if (loading) return <p className="py-16 text-center text-slate-400">Chargement des réservations…</p>;
-  if (error) return <p className="py-16 text-center text-rose-300">Erreur : {error}</p>;
+  if (loading) return <p className="py-16 text-center text-[#8A7F70]">Chargement des réservations…</p>;
+  if (error) return <p className="py-16 text-center text-[#B4552D]">Erreur : {error}</p>;
 
   return (
     <div className="space-y-6">
       <div className="animate-fade-up">
-        <h1 className="text-3xl font-bold tracking-tight text-white">Réservations</h1>
-        <p className="mt-2 text-slate-400">{filtered.length} réservation(s) · {reservations.length} au total — total filtré (hors annulées) : {formatEUR(totalFiltre)}.</p>
-        {reader && <p className="mt-1 text-xs text-amber-300">Compte Reader : lecture seule, aucune modification possible.</p>}
+        <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#2B2620]">Réservations</h1>
+        <p className="mt-2 text-[#8A7F70]">{filtered.length} réservation(s) · {reservations.length} au total — total filtré (hors annulées) : {formatEUR(totalFiltre)}.</p>
+        {reader && <p className="mt-1 text-xs text-[#8C6D2F]">Compte Reader : lecture seule, aucune modification possible.</p>}
       </div>
 
       <Card className="animate-fade-up" style={{ animationDelay: "80ms" }}>
         <CardContent className="flex flex-col gap-4 p-5 lg:flex-row lg:items-center">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A7F70]" />
             <Input placeholder="Rechercher par client, référence ou chambre…" className="pl-10" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Filter className="h-4 w-4 text-slate-500" />
+            <Filter className="h-4 w-4 text-[#8A7F70]" />
             {STATUTS.map((s) => (
               <Button key={s} size="sm" variant={statut === s ? "default" : "outline"} onClick={() => setStatut(s)}>
                 {s === "Tous" ? "Tous" : STATUT_RESERVATION_LABEL[s]}
@@ -90,15 +90,15 @@ export default function ReservationsPage() {
       </Card>
 
       <Card className="animate-fade-up" style={{ animationDelay: "160ms" }}>
-        <CardHeader><CardTitle className="flex items-center gap-2"><CalendarCheck className="h-5 w-5 text-violet-300" /> Tableau des réservations</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2"><CalendarCheck className="h-5 w-5 text-[#A8853F]" /> Tableau des réservations</CardTitle></CardHeader>
         <CardContent>
           {filtered.length === 0 ? (
-            <p className="py-10 text-center text-slate-400">Aucune réservation ne correspond à votre recherche.</p>
+            <p className="py-10 text-center text-[#8A7F70]">Aucune réservation ne correspond à votre recherche.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-white/5 text-left text-xs uppercase tracking-wider text-slate-500">
+                  <tr className="border-b border-[#EFE6CF] text-left text-xs uppercase tracking-wider text-[#8A7F70]">
                     <th className="pb-3 pr-4 font-medium">Réf.</th>
                     <th className="pb-3 pr-4 font-medium">Client</th>
                     <th className="pb-3 pr-4 font-medium">Chambre</th>
@@ -112,15 +112,15 @@ export default function ReservationsPage() {
                 </thead>
                 <tbody>
                   {filtered.map((r) => (
-                    <tr key={r.id} className="border-b border-white/5 last:border-0 hover:bg-white/[.02]">
-                      <td className="py-3.5 pr-4 font-mono text-xs text-slate-400">#{r.id}</td>
-                      <td className="py-3.5 pr-4 font-medium text-white">{r.client_nom}</td>
-                      <td className="py-3.5 pr-4 text-slate-300">{r.chambre_numero}{typeParChambre[r.chambre_numero] ? ` · ${typeParChambre[r.chambre_numero]}` : ""}</td>
-                      <td className="py-3.5 pr-4 text-slate-400">{formatDateFR(r.date_arrivee)}</td>
-                      <td className="py-3.5 pr-4 text-slate-400">{formatDateFR(r.date_depart)}</td>
-                      <td className="py-3.5 pr-4 tabular-nums text-slate-300">{r.nb_nuits}</td>
-                      <td className="py-3.5 pr-4 text-slate-400">{(servicesParResa[r.id] ?? []).length > 0 ? servicesParResa[r.id].join(", ") : "—"}</td>
-                      <td className="py-3.5 pr-4 font-semibold tabular-nums text-white">{formatEUR(toNumber(r.total))}</td>
+                    <tr key={r.id} className="border-b border-[#EFE6CF] last:border-0 hover:bg-[#F6EEDC]/50">
+                      <td className="py-3.5 pr-4 font-mono text-xs text-[#8A7F70]">#{r.id}</td>
+                      <td className="py-3.5 pr-4 font-medium text-[#2B2620]">{r.client_nom}</td>
+                      <td className="py-3.5 pr-4 text-[#6B6156]">{r.chambre_numero}{typeParChambre[r.chambre_numero] ? ` · ${typeParChambre[r.chambre_numero]}` : ""}</td>
+                      <td className="py-3.5 pr-4 text-[#8A7F70]">{formatDateFR(r.date_arrivee)}</td>
+                      <td className="py-3.5 pr-4 text-[#8A7F70]">{formatDateFR(r.date_depart)}</td>
+                      <td className="py-3.5 pr-4 tabular-nums text-[#6B6156]">{r.nb_nuits}</td>
+                      <td className="py-3.5 pr-4 text-[#8A7F70]">{(servicesParResa[r.id] ?? []).length > 0 ? servicesParResa[r.id].join(", ") : "—"}</td>
+                      <td className="py-3.5 pr-4 font-semibold tabular-nums text-[#2B2620]">{formatEUR(toNumber(r.total))}</td>
                       <td className="py-3.5"><Badge variant={STATUS_VARIANT[r.statut]}>{STATUT_RESERVATION_LABEL[r.statut]}</Badge></td>
                     </tr>
                   ))}
