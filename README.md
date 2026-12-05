@@ -9,10 +9,10 @@ backend principal Django REST Framework.
 
 Interface sombre et moderne, avec les vraies photos des chambres.
 
-![Tableau de bord](docs/screenshots/dashboard-sombre.png)
+![Tableau de bord](docs/screenshots/dashboard-clair.png)
 *Tableau de bord — occupation, revenus, dernières réservations.*
 
-![Chambres](docs/screenshots/chambres-sombre.png)
+![Chambres](docs/screenshots/chambres-clair.png)
 *Page Chambres — les 8 chambres avec leurs vraies photos.*
 
 ## Les chambres
